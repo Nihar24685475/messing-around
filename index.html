@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>⚔ RPG Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="menu" id="menu">
+
+    <h1>⚔ RPG ARENA ⚔</h1>
+
+    <button onclick="startPvP()">Player vs Player</button>
+
+</div>
+
+<!-- PLAYER SETUP -->
+
+<div class="setup" id="setup" style="display:none;">
+
+    <h2>Player Setup</h2>
+
+    <div id="playerForm">
+
+        <h3 id="playerTitle">Player 1</h3>
+
+        <input id="name" placeholder="Name">
+
+        <input id="attack" type="number" placeholder="Attack (0-50)">
+
+        <input id="magic" type="number" placeholder="Magic (0-50)">
+
+        <select id="role">
+            <option>Master</option>
+            <option>Mage</option>
+            <option>Sheilder</option>
+            <option>Flame</option>
+            <option>Frost</option>
+        </select>
+
+        <button onclick="savePlayer()">Save Player</button>
+
+    </div>
+
+</div>
+
+<!-- BATTLE SCREEN -->
+
+<div class="battle" id="battle" style="display:none;">
+
+    <div class="players">
+
+        <div class="card">
+            <h3 id="p1Name"></h3>
+            <div class="hpBar"><div id="p1HP"></div></div>
+            <p id="p1Stats"></p>
+        </div>
+
+        <div class="vs">⚔ VS ⚔</div>
+
+        <div class="card">
+            <h3 id="p2Name"></h3>
+            <div class="hpBar"><div id="p2HP"></div></div>
+            <p id="p2Stats"></p>
+        </div>
+
+    </div>
+
+    <h2 id="turnText"></h2>
+
+    <div class="actions">
+
+        <button onclick="action('attack')">⚔ Attack</button>
+        <button onclick="action('magic')">✨ Magic</button>
+        <button onclick="action('kick')">👟 Kick</button>
+        <button onclick="action('defend')">🛡 Defend</button>
+
+    </div>
+    
+
+    <div class="log" id="log"></div>
+    
+</div>
+<!-- WIN SCREEN -->
+<div id="winScreen" class="winScreen" style="display:none;">
+
+    <div class="winBox">
+
+        <h1>🏆 GAME OVER 🏆</h1>
+
+        <h2 id="winnerText">Winner</h2>
+
+        <button onclick="restartGame()">
+            🔄 Restart Game
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
